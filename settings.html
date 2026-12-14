@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Settings — ARSTOK</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="dash">
+<div id="appShell"></div>
+<main class="page page-narrow">
+  <h1 class="page-title">Settings</h1>
+
+  <section class="card glass settings-card">
+    <h2>Edit profile</h2>
+    <form id="profileForm" novalidate>
+      <div class="field">
+        <label for="setName">Full name</label>
+        <input type="text" id="setName" maxlength="60">
+      </div>
+      <div class="field">
+        <label for="setBio">Bio</label>
+        <textarea id="setBio" rows="3" maxlength="200"></textarea>
+      </div>
+      <div class="field">
+        <label for="setAvatar">Profile picture</label>
+        <input type="file" id="setAvatar" accept="image/jpeg,image/png,image/webp">
+      </div>
+      <button type="submit" class="btn btn-primary">Save profile</button>
+    </form>
+  </section>
+
+  <section class="card glass settings-card">
+    <h2>Change password</h2>
+    <form id="passwordForm" novalidate>
+      <div class="field">
+        <label for="pwCurrent">Current password</label>
+        <input type="password" id="pwCurrent" autocomplete="current-password">
+      </div>
+      <div class="field">
+        <label for="pwNew">New password</label>
+        <input type="password" id="pwNew" autocomplete="new-password">
+      </div>
+      <div class="field">
+        <label for="pwConfirm">Confirm new password</label>
+        <input type="password" id="pwConfirm" autocomplete="new-password">
+      </div>
+      <button type="submit" class="btn btn-primary">Update password</button>
+      <p class="proto-note">Prototype hashing only — production password storage must use a secure backend (bcrypt / argon2).</p>
+    </form>
+  </section>
+
+  <section class="card glass settings-card">
+    <h2>Preferences</h2>
+    <form id="prefsForm">
+      <label class="switch-row"><span>Private account</span><input type="checkbox" id="prefPrivate"></label>
+      <label class="switch-row"><span>Like notifications</span><input type="checkbox" id="prefLikeNotifs" checked></label>
+      <label class="switch-row"><span>Comment notifications</span><input type="checkbox" id="prefCommentNotifs" checked></label>
+      <label class="switch-row"><span>New follower notifications</span><input type="checkbox" id="prefFollowNotifs" checked></label>
+      <div class="field">
+        <label for="prefTheme">Theme</label>
+        <select id="prefTheme">
+          <option value="dark">Dark (default)</option>
+          <option value="midnight">Midnight blue</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary">Save preferences</button>
+    </form>
+  </section>
+
+  <section class="card glass settings-card">
+    <h2>Account</h2>
+    <p class="muted">Prototype note: deleting or exporting account data affects only this browser.</p>
+    <div class="form-actions">
+      <button type="button" class="btn btn-ghost" id="exportBtn">Export my data (JSON)</button>
+      <button type="button" class="btn btn-danger" id="logoutBtn">Log out</button>
+    </div>
+  </section>
+</main>
+<script src="js/storage.js"></script>
+<script src="js/app.js"></script>
+<script src="js/social.js"></script>
+<script src="js/upload.js"></script>
+<script src="js/settings.js"></script>
+<script>renderShell('settings'); initSettings();</script>
+</body>
+</html>

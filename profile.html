@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile — ARSTOK</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="dash">
+<div id="appShell"></div>
+<main class="page">
+  <section class="profile-head card glass" id="profileHead">
+    <div class="pf-id">
+      <span id="pfAvatar"></span>
+      <div>
+        <h1 id="pfName">—</h1>
+        <p class="muted" id="pfUser">@—</p>
+        <p id="pfBio" class="pf-bio"></p>
+      </div>
+    </div>
+    <dl class="pf-stats">
+      <div><dt>Posts</dt><dd id="pfPosts">0</dd></div>
+      <div><dt>Followers</dt><dd id="pfFollowers">0</dd></div>
+      <div><dt>Following</dt><dd id="pfFollowing">0</dd></div>
+    </dl>
+    <div class="pf-actions">
+      <button class="btn btn-primary" id="pfFollowBtn" hidden>Follow</button>
+      <a class="btn btn-ghost" id="pfEditBtn" href="settings.html" hidden>Edit profile</a>
+    </div>
+  </section>
+
+  <div class="chip-row" role="tablist" aria-label="Profile sections">
+    <button class="chip is-active" data-pf-tab="videos" role="tab" aria-selected="true">Videos</button>
+    <button class="chip" data-pf-tab="photos" role="tab" aria-selected="false">Photos</button>
+    <button class="chip" data-pf-tab="liked" role="tab" aria-selected="false">Liked</button>
+    <button class="chip" data-pf-tab="saved" role="tab" aria-selected="false">Saved</button>
+  </div>
+  <div class="grid grid-cards" id="pfGrid"></div>
+  <p class="empty-state" id="pfEmpty" hidden>Nothing here yet.</p>
+</main>
+<script src="js/storage.js"></script>
+<script src="js/app.js"></script>
+<script src="js/social.js"></script>
+<script src="js/profile.js"></script>
+<script>renderShell('profile'); initProfile();</script>
+</body>
+</html>

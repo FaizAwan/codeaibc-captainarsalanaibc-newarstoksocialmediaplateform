@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Upload — ARSTOK</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="dash">
+<div id="appShell"></div>
+<main class="page page-narrow">
+  <h1 class="page-title">Upload</h1>
+  <p class="page-sub">Share a video (MP4 / WebM) or a photo (JPG / PNG / WebP). Max 50 MB. Files are stored locally in this browser (IndexedDB) — nothing is sent to a server.</p>
+
+  <form id="uploadForm" class="card glass upload-card" novalidate>
+    <div class="dropzone" id="dropZone" tabindex="0" role="button" aria-label="Choose or drop a media file">
+      <p class="dz-icon">⬆</p>
+      <p><strong>Drag &amp; drop</strong> a file here, or</p>
+      <button type="button" class="btn btn-ghost" id="browseBtn">Browse files</button>
+      <input type="file" id="fileInput" accept="video/mp4,video/webm,image/jpeg,image/png,image/webp" hidden>
+    </div>
+
+    <div id="previewArea" hidden>
+      <p class="label">Preview</p>
+      <div id="previewMedia" class="preview-media"></div>
+      <button type="button" class="btn btn-ghost btn-sm" id="removeFileBtn">Remove file</button>
+    </div>
+
+    <div class="field">
+      <label for="captionInput">Caption</label>
+      <input type="text" id="captionInput" maxlength="120" placeholder="Give your post a short caption">
+    </div>
+    <div class="field">
+      <label for="tagsInput">Hashtags</label>
+      <input type="text" id="tagsInput" placeholder="neon, design, motion (comma separated)">
+    </div>
+    <div class="field">
+      <label for="descInput">Description</label>
+      <textarea id="descInput" rows="3" maxlength="500" placeholder="Tell people about your post"></textarea>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="categorySelect">Category</label>
+        <select id="categorySelect">
+          <option value="entertainment">Entertainment</option>
+          <option value="music">Music</option>
+          <option value="art">Art &amp; Design</option>
+          <option value="tech">Technology</option>
+          <option value="lifestyle">Lifestyle</option>
+        </select>
+      </div>
+      <fieldset class="field">
+        <legend>Visibility</legend>
+        <label class="radio"><input type="radio" name="visibility" value="public" checked> Public</label>
+        <label class="radio"><input type="radio" name="visibility" value="followers"> Followers only</label>
+      </fieldset>
+    </div>
+
+    <div id="progressWrap" hidden>
+      <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+      <p class="progress-label" id="progressLabel">Processing…</p>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary" id="publishBtn">Publish</button>
+      <button type="button" class="btn btn-ghost" id="cancelBtn">Cancel</button>
+    </div>
+  </form>
+</main>
+<script src="js/storage.js"></script>
+<script src="js/app.js"></script>
+<script src="js/social.js"></script>
+<script src="js/upload.js"></script>
+<script>renderShell('upload'); initUpload();</script>
+</body>
+</html>

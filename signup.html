@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign up — ARSTOK</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/auth.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="auth-page">
+<main class="auth-wrap">
+  <section class="auth-card glass">
+    <a href="index.html" class="auth-brand"><img src="assets/logo.svg" alt="ARSTOK logo" width="140" height="36"></a>
+    <h1>Create your account</h1>
+    <p class="auth-sub">Join ARSTOK — Create. Share. Inspire.</p>
+
+    <form id="signupForm" novalidate>
+      <div class="field">
+        <label for="suName">Full name</label>
+        <input type="text" id="suName" name="name" autocomplete="name" required>
+        <p class="field-error" data-error-for="suName"></p>
+      </div>
+      <div class="field">
+        <label for="suUser">Username</label>
+        <input type="text" id="suUser" name="username" autocomplete="username" required>
+        <p class="field-error" data-error-for="suUser"></p>
+      </div>
+      <div class="field">
+        <label for="suEmail">Email</label>
+        <input type="email" id="suEmail" name="email" autocomplete="email" required>
+        <p class="field-error" data-error-for="suEmail"></p>
+      </div>
+      <div class="field">
+        <label for="suPass">Password</label>
+        <div class="pass-wrap">
+          <input type="password" id="suPass" name="password" autocomplete="new-password" required>
+          <button type="button" class="pass-toggle" data-toggle-pass="suPass" aria-label="Show password">Show</button>
+        </div>
+        <div class="strength" aria-hidden="true"><span id="strengthBar"></span></div>
+        <p class="field-error" data-error-for="suPass"></p>
+      </div>
+      <div class="field">
+        <label for="suPass2">Confirm password</label>
+        <div class="pass-wrap">
+          <input type="password" id="suPass2" name="password2" autocomplete="new-password" required>
+          <button type="button" class="pass-toggle" data-toggle-pass="suPass2" aria-label="Show password">Show</button>
+        </div>
+        <p class="field-error" data-error-for="suPass2"></p>
+      </div>
+      <div class="field">
+        <label for="suAvatar">Profile picture (optional)</label>
+        <input type="file" id="suAvatar" name="avatar" accept="image/jpeg,image/png,image/webp">
+        <p class="field-error" data-error-for="suAvatar"></p>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Create account</button>
+    </form>
+
+    <p class="auth-alt">Already have an account? <a href="login.html">Log in</a></p>
+    <p class="proto-note">Prototype: accounts are stored in this browser only. Real authentication requires a secure backend with hashed passwords.</p>
+  </section>
+</main>
+<script src="js/storage.js"></script>
+<script src="js/app.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

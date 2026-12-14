@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore — ARSTOK</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="dash">
+<div id="appShell"></div>
+<main class="page">
+  <h1 class="page-title">Explore</h1>
+  <div class="search-bar">
+    <label class="sr-only" for="searchInput">Search creators, captions and hashtags</label>
+    <input type="search" id="searchInput" placeholder="Search creators, captions or #hashtags">
+  </div>
+
+  <div class="chip-row" role="tablist" aria-label="Explore sections">
+    <button class="chip is-active" data-tab="videos" role="tab" aria-selected="true">Trending videos</button>
+    <button class="chip" data-tab="photos" role="tab" aria-selected="false">Trending photos</button>
+    <button class="chip" data-tab="creators" role="tab" aria-selected="false">Popular creators</button>
+    <button class="chip" data-tab="tags" role="tab" aria-selected="false">Trending hashtags</button>
+  </div>
+
+  <section class="explore-panel" id="panel-videos">
+    <div class="grid grid-cards" id="gridVideos"></div>
+    <p class="empty-state" id="emptyVideos" hidden>No videos match your search.</p>
+  </section>
+  <section class="explore-panel" id="panel-photos" hidden>
+    <div class="grid grid-cards" id="gridPhotos"></div>
+    <p class="empty-state" id="emptyPhotos" hidden>No photos match your search.</p>
+  </section>
+  <section class="explore-panel" id="panel-creators" hidden>
+    <div class="grid grid-creators" id="gridCreators"></div>
+    <p class="empty-state" id="emptyCreators" hidden>No creators match your search.</p>
+  </section>
+  <section class="explore-panel" id="panel-tags" hidden>
+    <div class="tag-cloud" id="tagCloud"></div>
+  </section>
+</main>
+<script src="js/storage.js"></script>
+<script src="js/app.js"></script>
+<script src="js/social.js"></script>
+<script src="js/explore.js"></script>
+<script>renderShell('explore'); initExplore();</script>
+</body>
+</html>

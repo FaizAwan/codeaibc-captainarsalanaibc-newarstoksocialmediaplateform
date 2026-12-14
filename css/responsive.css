@@ -1,0 +1,40 @@
+/* ============ Responsive ============ */
+@media (max-width:1240px){
+  .feed-nav-btns{display:none}
+}
+@media (max-width:1024px){
+  .sidebar{display:none}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .msg-layout{grid-template-columns:280px 1fr}
+}
+@media (max-width:768px){
+  .nav-links{display:none}
+  .nav-burger{display:grid}
+  .bottom-nav{display:flex}
+  .content{padding:16px 14px 90px}
+  .topnav{padding:0 12px;gap:8px}
+  .topnav .hide-m{display:none}
+  .feed-scroll{height:calc(100vh - 56px)}
+  .feed-inner{width:100%;max-height:calc(100vh - 56px);border-radius:0}
+  .feed-info{right:66px;bottom:16px;padding:0 14px}
+  .feed-rail{right:4px;bottom:20px;gap:10px}
+  .media-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .creator-grid{grid-template-columns:1fr 1fr}
+  .profile-hero{padding:20px}
+  .pstats{gap:18px}
+  .msg-layout{grid-template-columns:1fr;height:auto}
+  .msg-list{max-height:44vh;border-right:none;border-bottom:1px solid var(--border)}
+  .chat-body{min-height:40vh}
+  .footer-grid{grid-template-columns:1fr;gap:24px}
+  .auth-card{padding:28px 22px}
+  .modal{padding:20px 16px}
+  .stat-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:380px){
+  .media-grid{grid-template-columns:1fr 1fr;gap:8px}
+  .creator-grid{grid-template-columns:1fr}
+  .stat-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+}
