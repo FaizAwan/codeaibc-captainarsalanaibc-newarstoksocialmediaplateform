@@ -2,34 +2,52 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Feed — ARSTOK</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Feed · ARSTOK</title>
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/components.css">
 <link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/feed.css">
 <link rel="stylesheet" href="css/responsive.css">
 </head>
-<body class="dash">
+<body class="dash-body">
 <div id="appShell"></div>
-<main class="page page-feed">
+
+<main class="feed-main" id="feedMain">
   <div class="feed-tabs" role="tablist" aria-label="Feed type">
-    <button class="chip is-active" data-feed-tab="foryou" role="tab" aria-selected="true">For You</button>
-    <button class="chip" data-feed-tab="following" role="tab" aria-selected="false">Following</button>
+    <button class="feed-tab active" id="tabForYou" role="tab" aria-selected="true" data-tab="foryou">For You</button>
+    <span class="feed-tab-divider" aria-hidden="true"></span>
+    <button class="feed-tab" id="tabFollowing" role="tab" aria-selected="false" data-tab="following">Following</button>
   </div>
-  <p class="feed-hint">Scroll, swipe or use ↑ / ↓ keys to move between posts. Tap a video for play / pause.</p>
-  <div class="feed-scroller" id="feed" aria-live="polite"></div>
-  <div class="empty-state" id="feedEmpty" hidden>
-    <h2>No posts here yet</h2>
-    <p>Follow creators or upload your first video to fill this feed.</p>
-    <a class="btn btn-primary" href="upload.html">Upload</a>
+
+  <div id="feed" class="feed-scroll" aria-label="Video feed"></div>
+
+  <div id="feedEmpty" class="feed-empty hidden">
+    <div class="feed-empty-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 10l4.5-2.5v9L15 14v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4z"/></svg>
+    </div>
+    <h2 id="feedEmptyTitle">No videos yet</h2>
+    <p id="feedEmptyText">Follow creators or upload your first video to fill this feed.</p>
+    <a class="btn btn-primary" href="upload.html">Upload content</a>
+  </div>
+
+  <div class="feed-nav" aria-hidden="false">
+    <button id="feedPrev" class="feed-nav-btn" aria-label="Previous video" title="Previous (Up arrow)">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 15l6-6 6 6"/></svg>
+    </button>
+    <button id="feedNext" class="feed-nav-btn" aria-label="Next video" title="Next (Down arrow)">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
   </div>
 </main>
+
 <script src="js/storage.js"></script>
 <script src="js/app.js"></script>
 <script src="js/social.js"></script>
 <script src="js/feed.js"></script>
-<script>renderShell('feed'); initFeed();</script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () { initFeed(); });
+</script>
 </body>
 </html>
